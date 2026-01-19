@@ -1,0 +1,1 @@
+export { default } from "/home/traorecheikh/Portfolio/node_modules/@nuxt/image/dist/runtime/components/NuxtImg.vue";

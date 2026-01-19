@@ -1,0 +1,1 @@
+import{c as o}from"./0RSdW561.js";import{r as e,B as i}from"./OZ-Qe03K.js";const[n]=o("ConfigProvider");function s(r){const t=n({dir:e("ltr")});return i(()=>r?.value||t.dir?.value||"ltr")}export{s as u};
