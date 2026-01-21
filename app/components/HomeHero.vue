@@ -140,6 +140,15 @@
 
       </div>
     </UContainer>
+
+    <!-- Scroll Down Indicator -->
+    <div 
+      class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce cursor-pointer z-20 transition-colors duration-300"
+      @click="scrollToContent"
+      aria-label="Scroll down"
+    >
+      <UIcon name="i-heroicons-arrow-down" class="w-6 h-6 text-gray-600 dark:text-white hover:text-primary-500 dark:hover:text-primary-400 transition-colors" />
+    </div>
   </div>
 </template>
 
@@ -148,6 +157,13 @@ import { gsap } from 'gsap'
 
 const heroText = ref(null)
 const heroVisual = ref(null)
+
+const scrollToContent = () => {
+  window.scrollTo({
+    top: window.innerHeight,
+    behavior: 'smooth'
+  })
+}
 
 onMounted(() => {
   const tl = gsap.timeline()

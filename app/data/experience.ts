@@ -41,7 +41,7 @@ export const experiences: Experience[] = [
       fr: 'Développeuse de Logiciels',
       en: 'Software Developer'
     },
-    company: 'Megatic',
+    company: 'Megatic (Remote)',
     period: 'Nov 2025 - Présent',
     description: {
       fr: 'Conception et implémentation de solutions full-stack pour la modernisation de systèmes existants. Analyse, conception et application des bonnes pratiques.',

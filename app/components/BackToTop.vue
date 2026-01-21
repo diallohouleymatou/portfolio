@@ -3,7 +3,7 @@
     <button
       v-if="isVisible"
       @click="scrollToTop"
-      class="fixed bottom-24 lg:bottom-8 right-6 z-40 w-12 h-12 bg-primary-600 hover:bg-primary-700 text-white rounded-full shadow-lg shadow-primary-500/30 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:-translate-y-1"
+      class="fixed bottom-24 lg:bottom-8 right-6 z-40 w-12 h-12 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 hover:-translate-y-1 ring-1 ring-gray-200 dark:ring-white/10"
       aria-label="Back to top"
     >
       <UIcon name="i-heroicons-arrow-up" class="w-5 h-5" />

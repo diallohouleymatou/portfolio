@@ -31,46 +31,39 @@
               {{ $t('about.experience') }}
             </h2>
             
-            <!-- Mobile Experience List (List Tiles) -->
-            <div class="md:hidden space-y-4">
-              <div v-for="exp in experiences" :key="exp.id" class="flex gap-4 p-4 bg-gray-50 dark:bg-white/5 rounded-2xl border border-gray-100 dark:border-white/5">
-                <div class="w-12 h-12 rounded-full bg-white dark:bg-gray-800 flex items-center justify-center text-primary-600 shadow-sm shrink-0">
-                  <UIcon v-if="exp.icon" :name="exp.icon" class="w-6 h-6" />
-                  <span v-else class="text-lg font-bold">{{ exp.company.charAt(0) }}</span>
+            <div class="space-y-6">
+              <div 
+                v-for="exp in experiences" 
+                :key="exp.id" 
+                class="flex flex-col items-center text-center p-6 md:p-8 bg-gray-50 dark:bg-white/5 rounded-3xl border border-gray-100 dark:border-white/5 hover:border-primary-500/30 transition-all duration-300 group"
+              >
+                <!-- Company Logo/Icon Circle -->
+                <div class="w-14 h-14 rounded-full bg-white dark:bg-gray-800 flex items-center justify-center text-primary-600 shadow-sm mb-4 group-hover:scale-110 transition-transform duration-500">
+                  <UIcon v-if="exp.icon" :name="exp.icon" class="w-7 h-7" />
+                  <span v-else class="text-xl font-bold">{{ exp.company.charAt(0) }}</span>
                 </div>
-                <div class="space-y-1">
-                  <h3 class="font-bold text-gray-900 dark:text-white">{{ exp.company }}</h3>
-                  <p class="text-xs font-medium text-primary-600 dark:text-primary-400 uppercase tracking-wide">{{ exp.period }}</p>
-                  <p class="text-sm text-gray-600 dark:text-gray-400 leading-snug line-clamp-2">
-                    {{ exp.role[locale as 'fr' | 'en'] }}
-                  </p>
-                </div>
-              </div>
-            </div>
 
-            <!-- Desktop Vertical Timeline -->
-            <div class="hidden md:block relative pl-10 space-y-16 before:content-[''] before:absolute before:top-2 before:bottom-2 before:left-[11px] before:w-[1px] before:bg-gray-200 dark:before:bg-white/10 text-left">
-              <div v-for="exp in experiences" :key="exp.id" class="relative group">
-                <!-- Timeline Dot -->
-                <div class="absolute -left-[34px] top-1.5 w-3 h-3 rounded-full bg-gray-300 dark:bg-gray-700 group-hover:bg-primary-500 group-hover:scale-125 transition-all duration-300 z-10 shadow-[0_0_0_4px_rgba(255,255,255,1)] dark:shadow-[0_0_0_4px_rgba(3,7,18,1)]"></div>
-                
-                <div class="space-y-3">
-                  <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <!-- Content -->
+                <div class="space-y-3 max-w-lg">
+                  <div class="space-y-1">
                     <h3 class="text-xl font-bold text-gray-900 dark:text-white">{{ exp.company }}</h3>
-                    <span class="text-xs font-bold text-primary-600 dark:text-primary-400 tracking-wider uppercase">{{ exp.period }}</span>
+                    <p class="text-xs font-bold text-primary-600 dark:text-primary-400 uppercase tracking-widest">{{ exp.period }}</p>
                   </div>
                   
-                  <div class="text-lg font-medium text-gray-700 dark:text-gray-300 flex items-center gap-2">
+                  <p class="text-base font-medium text-gray-700 dark:text-gray-200">
                      {{ exp.role[locale as 'fr' | 'en'] }}
-                     <UIcon v-if="exp.icon" :name="exp.icon" class="w-5 h-5 text-gray-400/50" />
-                  </div>
+                  </p>
                   
-                  <p class="text-base text-gray-500 dark:text-gray-400 leading-relaxed font-light">
+                  <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed font-light">
                     {{ exp.description[locale as 'fr' | 'en'] }}
                   </p>
 
-                  <div v-if="exp.skills && exp.skills[locale as 'fr' | 'en'].length" class="flex flex-wrap gap-2 pt-2">
-                    <span v-for="skill in exp.skills[locale as 'fr' | 'en']" :key="skill" class="text-[10px] font-bold uppercase tracking-widest text-gray-600 dark:text-gray-400 px-2 py-1 rounded border border-gray-100 dark:border-white/5">
+                  <div v-if="exp.skills && exp.skills[locale as 'fr' | 'en'].length" class="flex flex-wrap justify-center gap-2 pt-1">
+                    <span 
+                      v-for="skill in exp.skills[locale as 'fr' | 'en']" 
+                      :key="skill" 
+                      class="text-[9px] font-bold uppercase tracking-widest text-gray-600 dark:text-gray-400 px-2.5 py-1 rounded-full bg-white/50 dark:bg-white/5 border border-gray-100 dark:border-white/5"
+                    >
                       {{ skill }}
                     </span>
                   </div>
